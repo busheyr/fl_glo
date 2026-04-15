@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Teaching in Global Health and Humanitarian Medicine</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 62.5%; height:100%; max-width:100vw; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:1.8rem; line-height:1.9; color:#111; overflow-x:hidden; }
+.rise-shell { height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
+.rise-shell__header { padding:1.8rem 3.0rem; background:#ffffff; border-bottom:1px solid #ececec; display:flex; align-items:center; justify-content:space-between; }
+.rise-shell__title { font-size:2.4rem; font-weight:600; }
+.rise-shell__meta { font-size:1.5rem; color:#666; }
+.rise-shell__body { flex:1; overflow-y:auto; padding:6.0rem 0; }
+.rise-page { width:100%; max-width:100rem; margin:0 auto; padding:0 3.2rem; }
+:root { --space-xs:1.6rem; --space-sm:2.4rem; --space-md:3.6rem; --space-lg:6.0rem; --space-xl:8.4rem; --space-xxl:11.2rem; }
+.rise-block { margin-block:var(--space-xl); padding:var(--space-lg); background:#ffffff; border-radius:0.8rem; }
+.rise-block h2 { font-size:2.6rem; margin-bottom:var(--space-sm); line-height:1.3; }
+.rise-block h3 { font-size:2rem; margin-top:var(--space-sm); margin-bottom:1.2rem; }
+.rise-block p { margin-bottom:var(--space-sm); }
+
+.cover-screen {
+  position: fixed; inset: 0; background: #ffffff; z-index: 5000;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 2rem; transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.cover-screen.hidden { opacity: 0; visibility: hidden; }
+.cover-title { font-size: 3.2rem; font-weight: 700; margin-bottom: 3rem; max-width: 80rem; }
+.cover-btn {
+  padding: 1.2rem 2.4rem; font-size: 1.8rem; border-radius: 0.6rem; border: none;
+  background: #007CFF; color: #fff; cursor: pointer; font-weight: 600; transition: background 0.2s ease;
+}
+.cover-btn:hover { background: #0066d1; }
+
+.callout { border-left:0.6rem solid #007CFF; padding:1.6rem 2rem; background:#f4f9ff; border-radius:0.4rem; margin-bottom:var(--space-sm); }
+.callout2 {
+  text-align: center; font-size: 2.2rem; line-height: 1.6; color: #1a1a1a;
+  max-width: 70rem; margin: 4rem auto; padding: 2rem 1rem; position: relative;
+}
+.callout2::before {
+  content: ""; width: 6rem; height: 0.3rem; background: #006644; border-radius: 1rem;
+  display: block; margin: 0 auto 2rem auto;
+}
+
+.flashcards { display:grid; grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr)); gap:var(--space-sm); }
+.flashcard {
+  position:relative; min-height:18rem; cursor:pointer; border-radius:0.8rem; background:#f5f5f5;
+  display:flex; align-items:center; justify-content:center; text-align:center; transition:transform .3s;
+  font-size:1.8rem; font-weight:500; padding:1.6rem;
+}
+.flashcard .back { display:none; font-weight:400; }
+.flashcard.show .front { display:none; }
+.flashcard.show .back { display:flex; }
+
+.accordion { border:1px solid #ddd; border-radius:0.8rem; overflow-x:hidden; }
+.accordion-item + .accordion-item { border-top:1px solid #ddd; }
+.accordion-header { background:#f7f7f7; padding:1.6rem; cursor:pointer; font-size:1.8rem; font-weight:600; }
+.accordion-content { display:none; padding:1.6rem; background:#ffffff; }
+.accordion-item.open .accordion-content { display:block; }
+
+.circle-list li { display:flex; align-items:flex-start; margin-bottom:1.4rem; }
+.circle-num {
+  width:3.2rem; height:3.2rem; border-radius:50%; background:#007CFF; display:flex; align-items:center;
+  justify-content:center; color:#fff; font-weight:600; margin-right:1rem; flex:0 0 3.2rem;
+}
+
+.card-sequence { position: relative; margin: 4rem auto; width: 100%; max-width: 80rem; }
+.card-sequence::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 2px; height: 100%;
+  background: #dcdcdc; transform: translateX(-50%); z-index: 0;
+}
+.sequence-card {
+  position: relative; background: #fff; border-radius: 0.8rem; padding: 2.4rem 3rem; margin: 4rem 0;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08); border-left: 0.4rem solid #0b6b3a; z-index: 2;
+}
+.sequence-card h4 { margin: 0 0 0.8rem; font-size: 1.8rem; font-weight: 700; }
+.sequence-card .sequence-date { color: #0b6b3a; font-weight: 700; font-size: 1.6rem; margin-bottom: 0.6rem; }
+
+.rise-tabs { display:flex; flex-wrap:wrap; gap:1.2rem; margin-top:1.6rem; }
+.tab-btn { padding:0.8rem 1.6rem; border-radius:0.7rem; border:1px solid #d0d0d0; background:#fff; cursor:pointer; font-size:1.6rem; }
+.tab-btn.active { background:#eaf4ff; border-color:#7dbaff; }
+.tab-content { display:none; margin-top:1.6rem; }
+.tab-content.active { display:block; }
+
+.two-col {
+  display:grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+  gap: 2.4rem; margin-top: 2rem;
+}
+.mini-card {
+  border: 1px solid #e5e5e5; border-radius: 0.8rem; padding: 2rem; background:#fafafa;
+}
+.mini-card h4 { margin:0 0 1rem; font-size:1.8rem; }
+.mini-card ul { margin:0; padding-left:2rem; }
+.mini-card li { margin-bottom:0.8rem; }
+
+@media (max-width: 700px) {
+  .card-sequence::before { left: 2rem; }
+  .sequence-card { margin-left: 3rem; }
+}
+</style>
+</head>
+<body>
+
+<svg style="position:fixed; z-index:0; top:0; right:0; width:60%; opacity:0.15; pointer-events:none;" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="dots1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#007CFF"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#dots1)" />
+</svg>
+
+<div class="cover-screen" id="cover">
+  <div class="cover-title">Teaching in Global Health and Humanitarian Medicine</div>
+  <button class="cover-btn" id="coverBegin">Begin</button>
+</div>
+
+<div class="rise-shell">
+<header class="rise-shell__header">
+  <div class="rise-shell__title">Teaching in Global Health and Humanitarian Medicine</div>
+  <div class="rise-shell__meta">10–12 min</div>
+</header>
+
+<main class="rise-shell__body">
+<div class="rise-page">
+
+<section class="rise-block">
+  <h2>Lesson Outline</h2>
+  <ul class="circle-list" style="padding-left:0; list-style:none; margin-top:2rem;">
+    <li><div class="circle-num">1</div><span>What global health and humanitarian medicine instruction needs to foreground</span></li>
+    <li><div class="circle-num">2</div><span>Instructional emphasis in this pathway</span></li>
+    <li><div class="circle-num">3</div><span>Effective learning activities</span></li>
+    <li><div class="circle-num">4</div><span>What strong work demonstrates</span></li>
+    <li><div class="circle-num">5</div><span>How a course element can be analyzed</span></li>
+    <li><div class="circle-num">6</div><span>Questions faculty can bring back to their own teaching</span></li>
+  </ul>
+</section>
+
+<section class="rise-block">
+  <h2>What Global Health and Humanitarian Medicine Instruction Needs to Foreground</h2>
+  <p>
+    Teaching in global health and humanitarian medicine requires more than presenting international health disparities or describing humanitarian missions. It asks learners to work across health systems, cultures, languages, and resource conditions while maintaining professional judgment and operational awareness. Instruction is strongest when it makes those realities concrete rather than abstract.
+  </p>
+
+  <div class="callout">
+    The instructional center of gravity is effective action in unfamiliar, resource-variable, and culturally complex settings.
+  </div>
+
+  <div class="two-col">
+    <div class="mini-card">
+      <h4>What this field tends to foreground</h4>
+      <ul>
+        <li>Health care delivery across varied system conditions</li>
+        <li>Cultural and contextual awareness in practice</li>
+        <li>Coordination in humanitarian and deployment settings</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>What that means for course design</h4>
+      <ul>
+        <li>Use scenarios shaped by real system and resource constraints</li>
+        <li>Examine how context changes clinical and operational choices</li>
+        <li>Evaluate whether leadership remains adaptable and locally informed</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Instructional Emphasis</h2>
+  <p>
+    In this pathway, effective instruction keeps attention on the kinds of reasoning that can disappear when global health is taught too generally: system interpretation, culturally responsive decision-making, and leadership during coordination across organizations and communities. The most useful course elements make those pressures visible.
+  </p>
+
+  <div class="rise-tabs">
+    <button class="tab-btn active" data-group="global" data-target="global1">Systems</button>
+    <button class="tab-btn" data-group="global" data-target="global2">Culture</button>
+    <button class="tab-btn" data-group="global" data-target="global3">Coordination</button>
+  </div>
+
+  <div class="tab-content active" id="global1" data-group="global">
+    <h3>System awareness should shape interpretation</h3>
+    <p>
+      Strong instruction in this area does not treat health systems as background. It asks whether learners can recognize how infrastructure, workforce capacity, referral pathways, access barriers, and public health conditions shape what care is realistic and responsible.
+    </p>
+    <div class="callout">A sound decision in one setting may be unworkable in another.</div>
+  </div>
+
+  <div class="tab-content" id="global2" data-group="global">
+    <h3>Cultural awareness should be operational, not symbolic</h3>
+    <p>
+      Global and humanitarian work often requires more than respectful intent. Faculty may wish to examine whether learners must interpret communication, trust, expectations, and local practices in ways that affect actual planning and care decisions.
+    </p>
+    <ul>
+      <li>How communication is adapted across contexts</li>
+      <li>How local expectations affect care delivery</li>
+      <li>How outside assumptions can distort judgment</li>
+    </ul>
+  </div>
+
+  <div class="tab-content" id="global3" data-group="global">
+    <h3>Coordination should remain central to the analysis</h3>
+    <p>
+      Humanitarian work rarely occurs through a single actor. Teaching in this pathway benefits from looking at interagency coordination, role clarity, deployment preparation, and leadership across fragmented systems as part of the work itself rather than as external logistics.
+    </p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Effective Learning Activities</h2>
+  <p>
+    The most useful activities in this specialty resemble the work practitioners actually do: assess system conditions, adapt plans to local context, coordinate with multiple actors, and decide what is feasible under resource limits. Generic reflection prompts do not surface that work very well.
+  </p>
+
+  <div class="accordion">
+    <div class="accordion-item open">
+      <div class="accordion-header">Resource-variable case analysis</div>
+      <div class="accordion-content">
+        <p>
+          Learners review a case in an international or low-resource setting and analyze what care decisions are possible, what constraints matter most, and what assumptions must be reconsidered. The value of the task lies in how well the learner interprets context, not in whether an ideal intervention is named.
+        </p>
+        <p><strong>Example course element:</strong> “Review a maternal health scenario in a setting with limited transport, intermittent supply access, and a fragile referral system. Examine how those conditions shape immediate options, communication needs, and follow-up planning.”</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Humanitarian coordination review</div>
+      <div class="accordion-content">
+        <p>
+          Learners analyze a situation involving nongovernmental organizations, local health authorities, and community actors and identify where coordination is effective or fragile. This keeps the focus on communication, leadership, and operational alignment rather than generic statements about collaboration.
+        </p>
+        <p><strong>Example course element:</strong> “Analyze a displacement-response scenario in which multiple agencies are delivering services with overlapping goals but uneven communication. Consider where authority is clear, where duplication appears, and what leadership moves would improve coordination.”</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Deployment preparation exercise</div>
+      <div class="accordion-content">
+        <p>
+          Learners examine what must be considered before deployment, including local conditions, team preparation, operational limitations, and ethical boundaries. The task becomes more useful when it asks for situational readiness rather than generic enthusiasm for service.
+        </p>
+        <p><strong>Example course element:</strong> “Review a short-term deployment scenario and reflect on what preparation, local partnership, logistical planning, and scope-of-practice considerations should be addressed before arrival.”</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>What Strong Work Demonstrates</h2>
+  <p>
+    Evaluation in this pathway benefits from focusing on observable judgment. The question is not whether a learner sounds globally minded in the abstract, but whether the submitted work shows contextual reasoning, respect for local realities, and disciplined coordination thinking.
+  </p>
+
+  <div class="flashcards">
+    <div class="flashcard">
+      <div class="front">Click to reveal 1</div>
+      <div class="back">A strong submission shows how system conditions, infrastructure, or access barriers shape what actions are realistic.</div>
+    </div>
+    <div class="flashcard">
+      <div class="front">Click to reveal 2</div>
+      <div class="back">A strong submission interprets cultural and communication factors as part of the work, not as a separate courtesy layer.</div>
+    </div>
+    <div class="flashcard">
+      <div class="front">Click to reveal 3</div>
+      <div class="back">A strong submission avoids imposing idealized outside solutions without accounting for local capacity and context.</div>
+    </div>
+    <div class="flashcard">
+      <div class="front">Click to reveal 4</div>
+      <div class="back">A strong submission shows that leadership includes coordination, role clarity, and responsible engagement with local partners and agencies.</div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>How a Course Element Can Be Analyzed</h2>
+  <div class="callout2">
+    A useful course element in this pathway makes learners adjust judgment to context rather than transporting assumptions from one setting into another.
+  </div>
+
+  <div class="card-sequence">
+    <div class="sequence-card">
+      <div class="sequence-date">Sample element</div>
+      <h4>Global health response planning case</h4>
+      <p>
+        A course presents a public health and clinical care scenario in a region with strained infrastructure, external aid involvement, and shifting access to care. Learners are asked to submit a structured response.
+      </p>
+    </div>
+
+    <div class="sequence-card">
+      <div class="sequence-date">What to notice</div>
+      <h4>Where the instructional value sits</h4>
+      <p>
+        The case becomes more instructionally useful when the response requires the learner to interpret local system constraints, explain how communication and trust affect implementation, and identify where coordination with other entities becomes necessary.
+      </p>
+    </div>
+
+    <div class="sequence-card">
+      <div class="sequence-date">What the evaluation can attend to</div>
+      <h4>Observable evidence in the submission</h4>
+      <p>
+        Faculty can look for whether the learner avoids overgeneralization, adapts reasoning to the setting, identifies realistic next steps, and shows awareness of the leadership demands involved in working across organizations and communities.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Questions Faculty Can Bring Back to Their Own Teaching</h2>
+  <p>
+    This pathway is especially sensitive to whether the course actually reveals the kind of contextual leadership it aims to teach. These questions are meant to support reflection on course elements as they already exist.
+  </p>
+  <ul>
+    <li>Does the activity require interpretation of system and resource constraints, or only broad discussion of global issues?</li>
+    <li>Is cultural awareness visible in the learner’s reasoning, or treated as a generic value statement?</li>
+    <li>Does the evaluation attend to coordination and local feasibility, not just conceptual correctness?</li>
+    <li>Does the course element show leadership as partnership and adaptation rather than control from outside the setting?</li>
+  </ul>
+  <div class="callout">
+    The stronger module does not merely mention global complexity. It gives that complexity somewhere to shape the learner’s decisions.
+  </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+document.querySelectorAll('.flashcard').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('show');
+  });
+});
+
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.parentElement.classList.toggle('open');
+  });
+});
+
+const cover = document.getElementById('cover');
+const beginBtn = document.getElementById('coverBegin');
+beginBtn.addEventListener('click', () => {
+  cover.classList.add('hidden');
+});
+
+function changeTab(event) {
+  const btn = event.currentTarget;
+  const group = btn.dataset.group;
+  const targetId = btn.dataset.target;
+  if (!group || !targetId) return;
+  const block = btn.closest('.rise-block') || document;
+  const allButtons = block.querySelectorAll('.tab-btn[data-group="' + group + '"]');
+  const allContents = block.querySelectorAll('.tab-content[data-group="' + group + '"]');
+  allButtons.forEach(b => b.classList.remove('active'));
+  allContents.forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const target = block.querySelector('#' + targetId);
+  if (target) {
+    target.classList.add('active');
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', changeTab);
+});
+</script>
+
+</body>
+</html>
